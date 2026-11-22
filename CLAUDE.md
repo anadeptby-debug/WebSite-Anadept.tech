@@ -31,6 +31,14 @@
 Известные ложные срабатывания: 34 на `Base.astro` (стили подключены импортом во frontmatter), 73 на обрезанном
 многоточием и свёрнутом тексте (карточки услуг, «Коротко о результатах»).
 
+## Другие скиллы в `.claude/skills`
+
+- Из https://github.com/anthropics/skills (e4bb5d9): algorithmic-art, canvas-design, theme-factory, brand-guidelines (бренд Anthropic,
+  не наш), web-artifacts-builder, webapp-testing, mcp-builder, slack-gif-creator, internal-comms, doc-coauthoring, academy-guide,
+  discernment-nudge. docx/xlsx/pptx/pdf/skill-creator/claude-api/frontend-design не копировали — они уже есть как плагины.
+- `instagram-carousel` и `carousel-mp4` — https://github.com/Yupzao/instagram-carousel-skill (MIT, 25d2044).
+- `instagram-carousel-skill` — https://github.com/social-media-skills/instagram-carousel-skill (MIT, 00722be).
+
 ## Что уже сделано (ноябрь 2026)
 
 1. Аудит Hallmark: было 144 FAIL / 151 REFLEX.
