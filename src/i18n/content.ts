@@ -215,7 +215,7 @@ const ru = {
     clear: 'Начать заново',
     thinking: 'Печатает…',
     errors: { rate_limited: 'Слишком много сообщений. Попробуйте через несколько минут.', busy: 'Сейчас много запросов. Попробуйте через минуту.', generic: 'Не получилось ответить. Попробуйте ещё раз или напишите нам в Telegram: @anadept.' },
-    note: 'Отвечает ИИ по материалам сайта. Не указывайте персональные данные.',
+    note: 'ИИ-ассистент',
   },
   footer: { tag: 'ИИ внутри учёта. Минск, Беларусь.', rights: '© 2026 Anadept' },
 };
@@ -435,7 +435,7 @@ const en: Dict = {
     clear: 'Start over',
     thinking: 'Typing…',
     errors: { rate_limited: 'Too many messages. Please try again in a few minutes.', busy: 'Lots of requests right now. Please try again in a minute.', generic: 'Could not answer. Please try again or message us on Telegram: @anadept.' },
-    note: 'AI answers based on the site content. Please don’t share personal data.',
+    note: 'AI assistant',
   },
   footer: { tag: 'AI inside your accounting. Minsk, Belarus.', rights: '© 2026 Anadept' },
 };
