@@ -2,10 +2,17 @@
 import '../styles/global.css';
 import type { Lang, Dict } from '../i18n/content';
 import { url, lurl } from '../lib/url';
+import { organization, website, graph } from '../lib/schema';
 
-interface Props { lang: Lang; t: Dict; title?: string; path?: string }
-const { lang, t, title = t.meta.title, path = '/' } = Astro.props;
-const alt = lurl(lang === 'ru' ? 'en' : 'ru', path);
+interface Props { lang: Lang; t: Dict; title?: string; description?: string; path?: string; schema?: object[] }
+const { lang, t, title = t.meta.title, description = t.meta.description, path = '/', schema = [] } = Astro.props;
+const site = Astro.site ?? new URL('https://anadept.tech');
+const abs = (p: string) => new URL(p, site).href;
+const canonical = abs(lurl(lang, path));
+const ruUrl = abs(lurl('ru', path));
+const enUrl = abs(lurl('en', path));
+const ogImage = abs(url(`/brand/og-${lang}.png`));
+const jsonld = JSON.stringify(graph([organization(site, lang, url('/brand/icon-512.png')), website(site, lang), ...schema]));
 ---
 <!doctype html>
 <html lang={lang}>
@@ -16,8 +23,29 @@ const alt = lurl(lang === 'ru' ? 'en' : 'ru', path);
   <script is:inline>document.documentElement.classList.add('js');</script>
   <meta name="theme-color" content="#121722" />
   <title>{title}</title>
-  <meta name="description" content={t.meta.description} />
-  <link rel="alternate" hreflang={lang === 'ru' ? 'en' : 'ru'} href={alt} />
+  <meta name="description" content={description} />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="ru" href={ruUrl} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="x-default" href={ruUrl} />
+  <meta property="og:site_name" content="Anadept" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
+  <meta property="og:locale:alternate" content={lang === 'ru' ? 'en_US' : 'ru_RU'} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={t.meta.title} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <link rel="alternate" type="text/plain" href={url('/llms.txt')} title="llms.txt" />
+  <script type="application/ld+json" set:html={jsonld.replace(/</g, '\\u003c')} />
   <link rel="icon" href={url('/favicon.ico')} sizes="any" />
   <link rel="icon" href={url('/favicon-32.png')} type="image/png" sizes="32x32" media="(prefers-color-scheme: light)" />
   <link rel="icon" href={url('/favicon-dark-32.png')} type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)" />

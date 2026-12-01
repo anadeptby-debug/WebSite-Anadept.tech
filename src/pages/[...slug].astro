@@ -23,10 +23,12 @@ import AboutPage from '../components/AboutPage.astro';
 import { about } from '../i18n/about';
 import { services, serviceLabels } from '../i18n/services';
 import { dict, type Lang } from '../i18n/content';
+import { pages } from '../lib/pages';
+import { seo, excerpt } from '../i18n/seo';
+import { breadcrumbs, faqPage, service, article } from '../lib/schema';
 
 // Все страницы сайта на двух языках: RU без префикса, EN под /en/
 export function getStaticPaths() {
-  const pages = ['', 'services', 'cases', 'demo', 'process', 'about', 'contact', ...cases.ru.map((c) => `cases/${c.slug}`), ...services.ru.map((s) => `services/${s.slug}`)];
   return (['ru', 'en'] as const).flatMap((lang) =>
     pages.map((page) => ({
       params: { slug: [lang === 'en' ? 'en' : '', page].filter(Boolean).join('/') || undefined },
@@ -42,8 +44,32 @@ const cl = caseLabels[lang];
 const si = page.startsWith('services/') ? services[lang].findIndex((s) => `services/${s.slug}` === page) : -1;
 const svc = si >= 0 ? { ...services[lang][si], name: t.services.items[si].t } : undefined;
 const sl = serviceLabels[lang];
+
+// SEO: заголовок, описание и структурированные данные страницы
+const site = Astro.site ?? new URL('https://anadept.tech');
+const here = new URL(lurl(lang, page ? `/${page}/` : '/'), site).href;
+const navSeo = seo[lang][page];
+const seoTitle = navSeo?.title;
+const description = navSeo?.description ?? excerpt(cs?.lead ?? svc?.lead ?? t.meta.description);
+const crumbs: { name: string; url: string }[] = [{ name: 'Anadept', url: new URL(lurl(lang, '/'), site).href }];
+const navLabel = (p: string) => t.nav.links.find((l) => l.page === p)?.label ?? p;
+if (page) {
+  const section = page.split('/')[0];
+  if (page.includes('/')) crumbs.push({ name: navLabel(section), url: new URL(lurl(lang, `/${section}/`), site).href });
+  crumbs.push({ name: cs?.card.title ?? svc?.name ?? navLabel(page), url: here });
+}
+const schema: object[] = [];
+if (crumbs.length > 1) schema.push(breadcrumbs(crumbs));
+if (svc) {
+  schema.push(service(site, { name: svc.name, description, url: here, lang }));
+  if (svc.faq.length) schema.push(faqPage(svc.faq));
+}
+if (cs) schema.push(article(site, { headline: cs.title, description, url: here, lang }));
+// FAQPage только там, где вопросы видны на странице: «О нас» показывает все, главная – первые четыре
+if (page === 'about') schema.push(faqPage(t.faq.items));
+if (page === '') schema.push(faqPage(t.faq.items.slice(0, 4)));
 ---
-<Page lang={lang} page={page} title={cs?.card.title ?? svc?.name}>
+<Page lang={lang} page={page} title={cs?.card.title ?? svc?.name} seoTitle={seoTitle} description={description} schema={schema}>
   {/* Главная: короткие версии разделов, «подробнее» ведёт на отдельные страницы */}
   {page === '' && <Hero slot="top" t={t} lang={lang} />}
   {page === '' && (

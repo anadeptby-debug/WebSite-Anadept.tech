@@ -41,6 +41,15 @@
 3. Форма контактов отправляет заявки в Telegram через воркер (`worker/src/contact.js`): валидация, ловушка для ботов,
    5 заявок с IP за 10 минут, честная ошибка с прямыми контактами.
 
+## SEO и GEO (декабрь 2026)
+
+Метатеги, canonical, hreflang (ru, en, x-default), Open Graph, JSON-LD (Organization, WebSite, Service, Article, FAQPage,
+BreadcrumbList) – в `src/layouts/Base.astro`, данные в `src/lib/schema.ts`. Заголовки и описания страниц – `src/i18n/seo.ts`
+(у услуг и кейсов описание берётся из их вводного текста). `sitemap.xml`, `robots.txt` (ИИ-краулеры разрешены) и `llms.txt`
+собираются из тех же данных (`src/pages/*.ts`, список страниц – `src/lib/pages.ts`). Картинки для превью – `public/brand/og-ru.png`, `og-en.png`.
+Правило: в разметку попадает только то, что есть на сайте (нет телефона, года основания, адреса офиса – не добавляем).
+Адрес сайта берётся из `SITE_URL` (по умолчанию https://anadept.tech). Нужно: подключить Google Search Console и Яндекс Вебмастер, отправить sitemap.
+
 ## Что осталось
 
 - **Telegram:** владелец должен задать секреты `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID` в Cloudflare

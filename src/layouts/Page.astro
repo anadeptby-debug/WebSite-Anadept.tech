@@ -5,14 +5,14 @@ import Assistant from '../components/Assistant.astro';
 import { dict, type Lang } from '../i18n/content';
 import { url, lurl } from '../lib/url';
 
-interface Props { lang: Lang; page: string; title?: string }
-const { lang, page, title: pageTitle } = Astro.props;
+interface Props { lang: Lang; page: string; title?: string; seoTitle?: string; description?: string; schema?: object[] }
+const { lang, page, title: pageTitle, seoTitle, description, schema } = Astro.props;
 const t = dict[lang];
 const path = page ? `/${page}/` : '/';
 const navItem = page ? t.nav.links.find((l) => l.page === page) : undefined;
-const title = pageTitle ? `${pageTitle} – Anadept` : navItem ? `${navItem.label} – Anadept` : t.meta.title;
+const title = seoTitle ?? (pageTitle ? `${pageTitle} – Anadept` : navItem ? `${navItem.label} – Anadept` : t.meta.title);
 ---
-<Base lang={lang} t={t} title={title} path={path}>
+<Base lang={lang} t={t} title={title} description={description} path={path} schema={schema}>
   <Header t={t} lang={lang} page={page} path={path} />
   <main>
     <div class:list={['page-top', { home: page === '' }]}><slot name="top" /></div>
