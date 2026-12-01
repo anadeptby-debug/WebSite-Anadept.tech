@@ -4,7 +4,7 @@ type Step = { s: string; m: number; a?: boolean };
 
 const ru = {
   meta: {
-    title: 'Anadept — автоматизация и ИИ для бизнеса',
+    title: 'Anadept – автоматизация и ИИ для бизнеса',
     description:
       'Внедряем ИИ-агентов, интегрируем CRM и ERP, разрабатываем внутренние системы и автоматизируем рутинные задачи.',
   },
@@ -31,9 +31,9 @@ const ru = {
   home: {
     more: 'Подробнее',
     services: { eyebrow: 'Услуги', title: 'Чем мы можем помочь', lead: 'Шесть направлений: от одной автоматизации до ИИ-ассистента внутри ваших систем.', more: 'Все услуги' },
-    cases: { eyebrow: 'Кейсы', title: 'Как процессы выглядят до и после', lead: 'Реальные проекты с цифрами до и после. Каждый можно раскрыть или прочитать целиком.', more: 'Все кейсы', unit: 'мин' },
+    cases: { eyebrow: 'Кейсы', title: 'Наши проекты', lead: 'Проекты из разных сфер: продажи, сотрудники, боты, документы и производство. Каждый можно раскрыть или прочитать целиком.', more: 'Все кейсы', unit: 'мин' },
     demo: { more: 'Как устроено демо' },
-    steps: { eyebrow: 'Как мы работаем', title: 'Четыре этапа сотрудничества', lead: 'Каждый этап — отдельный договор и оплата. После любого можно остановиться.', more: 'Подробнее об этапах' },
+    steps: { eyebrow: 'Как мы работаем', title: 'Четыре этапа сотрудничества', lead: 'Каждый этап – отдельный договор и оплата. После любого можно остановиться.', more: 'Подробнее об этапах' },
     why: { eyebrow: 'Почему Anadept', title: 'Наш подход и принципы', more: 'О нас' },
     faq: { title: 'Частые вопросы', more: 'Все вопросы' },
     contact: { title: 'Обсудим вашу задачу?' },
@@ -45,7 +45,7 @@ const ru = {
     how: [
       { t: 'Вы описываете процесс', d: 'Своими словами, без терминов: что происходит, где живут данные и какой объём.' },
       { t: 'ИИ разбирает его', d: 'Находит узкие места, предлагает, что взять агенту, и оценивает, сколько часов в месяц можно вернуть.' },
-      { t: 'Мы уточняем на аудите', d: 'Демо даёт предварительную оценку. Точные цифры — после замера на ваших данных.' },
+      { t: 'Мы уточняем на аудите', d: 'Демо даёт предварительную оценку. Точные цифры – после замера на ваших данных.' },
     ],
   },
   services: {
@@ -64,7 +64,7 @@ const ru = {
     ],
     work: {
       title: 'Как мы работаем',
-      lead: 'Четыре этапа — от первого разговора до системы, которая работает каждый день.',
+      lead: 'Четыре этапа – от первого разговора до системы, которая работает каждый день.',
       steps: ['Бесплатный аудит', 'Проблема', 'Разработка решения', 'Рабочая система'],
     },
   },
@@ -124,12 +124,12 @@ const ru = {
     steps: [
       { t: 'Консультация', d: 'Разговор 60 минут. Честно скажем, стоит ли автоматизировать.', get: 'понимание, есть ли смысл начинать', time: '1 день', hot: false },
       { t: 'Аудит', d: 'Замеряем процессы, считаем окупаемость, выбираем первый.', get: 'отчёт: где теряются часы и что окупится первым', time: '1–2 недели', hot: true },
-      { t: 'Пилот', d: 'Один процесс на реальных данных. Критерий приёмки — в договоре.', get: 'работающий процесс и замер до / после', time: '3–6 недель', hot: false },
-      { t: 'Запуск', d: 'Интеграция с 1С и CRM, обучение. Код и доступы — ваши.', get: 'система в работе, команда обучена', time: '4–10 недель', hot: false },
+      { t: 'Пилот', d: 'Один процесс на реальных данных. Критерий приёмки – в договоре.', get: 'работающий процесс и замер до / после', time: '3–6 недель', hot: false },
+      { t: 'Запуск', d: 'Интеграция с 1С и CRM, обучение. Код и доступы – ваши.', get: 'система в работе, команда обучена', time: '4–10 недель', hot: false },
     ],
     hot: 'С этого начинают чаще всего',
     extraTitle: 'Дополнительно',
-    pricing: 'Стоимость считаем под вашу задачу — после бесплатной консультации. Оплата по этапам: после каждого можно остановиться.',
+    pricing: 'Стоимость считаем под вашу задачу – после бесплатной консультации. Оплата по этапам: после каждого можно остановиться.',
     pricingCta: 'Записаться на консультацию',
     extra: [
       { t: 'Поддержка', d: 'Следим, чтобы система работала, и дорабатываем её по мере роста.' },
@@ -139,7 +139,7 @@ const ru = {
   },
   audit: {
     eyebrow: 'Демо',
-    title: 'Три вопроса — и протокол по вашему процессу.',
+    title: 'Три вопроса – и протокол по вашему процессу.',
     lead: 'Опишите своими словами, что хотите автоматизировать. ИИ разберёт процесс и покажет, что возьмёт агент и сколько часов можно вернуть.',
     q: {
       process: { l: 'Какой процесс', ph: 'Например: заявки приходят в Telegram и на почту, менеджер вручную заносит их в CRM…', chips: ['Заявки клиентов', 'Ответы на вопросы', 'Документы и счета', 'Звонки', 'Заказы поставщикам', 'Отчётность'] },
@@ -151,9 +151,9 @@ const ru = {
     loading: 'Разбираем процесс…',
     empty: 'Опишите процесс хотя бы в двух словах.',
     errors: { rate_limited: 'Слишком много запросов. Попробуйте через несколько минут.', busy: 'ИИ сейчас перегружен. Попробуйте ещё раз через минуту.', generic: 'Не получилось получить разбор. Попробуйте ещё раз или напишите нам.' },
-    privacy: 'Не указывайте персональные данные — опишите процесс в общих словах.',
+    privacy: 'Не указывайте персональные данные – опишите процесс в общих словах.',
     protoTitle: 'Протокол экспресс-аудита',
-    placeholder: 'Заполните шаги слева и нажмите «Получить разбор» — здесь появится протокол по вашему процессу.',
+    placeholder: 'Заполните шаги слева и нажмите «Получить разбор» – здесь появится протокол по вашему процессу.',
     fields: { bottlenecks: 'Узкие места', agent: 'Возьмёт агент', hours: 'Вернём в месяц', format: 'Формат', assumptions: 'Допущения' },
     hoursUnit: 'ч',
     cta: 'Обсудить на консультации',
@@ -163,16 +163,16 @@ const ru = {
   trust: {
     eyebrow: 'О нас',
     title: '95% ИИ-пилотов не дают результата. Мы работаем иначе.',
-    lead: 'Anadept — команда инженеров, которая пришла во внедрение ИИ из автоматизации реального производства и учётных систем. Мы не продаём «ИИ ради ИИ»: берём процесс, считаем его стоимость и отвечаем за результат.',
+    lead: 'Anadept – команда инженеров, которая пришла во внедрение ИИ из автоматизации бизнес-процессов и учётных систем. Мы не продаём «ИИ ради ИИ»: берём процесс, считаем его стоимость и отвечаем за результат.',
     items: [
       { t: 'Сначала замер', d: 'Считаем, сколько процесс стоит сейчас. Без измеримой цели проект не берём.' },
-      { t: 'Оплата по этапам', d: 'Каждый этап — отдельный договор. Можно остановиться после любого, без долгих обязательств.' },
+      { t: 'Оплата по этапам', d: 'Каждый этап – отдельный договор. Можно остановиться после любого, без долгих обязательств.' },
       { t: 'Всё остаётся у вас', d: 'Код, доступы и обученный сотрудник. Вы не зависите от нас.' },
     ],
     more: 'Данные и безопасность',
     moreItems: [
       { t: 'Закон № 99-З', d: 'Строим решения без передачи данных за границу.' },
-      { t: 'Локальные модели', d: 'Для чувствительных данных — ИИ на вашем сервере.' },
+      { t: 'Локальные модели', d: 'Для чувствительных данных – ИИ на вашем сервере.' },
       { t: 'Легальная оплата', d: 'Модели с оплатой в BYN и закрывающими документами.' },
       { t: 'Без привязки к вендору', d: 'Модель можно заменить, если изменятся требования.' },
     ],
@@ -181,18 +181,20 @@ const ru = {
     eyebrow: 'Вопросы',
     title: 'Коротко о главном.',
     items: [
-      { q: 'Чем вы отличаетесь от готового сервиса за 100$ в месяц?', a: 'Готовый сервис решает типовую задачу. Мы подключаем ИИ к вашим системам — CRM, 1С, телефонии, почте — и отвечаем за измеримый результат. Если вам хватит готового сервиса, скажем об этом на консультации.' },
+      { q: 'Чем вы отличаетесь от готового сервиса за 100$ в месяц?', a: 'Готовый сервис решает типовую задачу. Мы подключаем ИИ к вашим системам – CRM, 1С, телефонии, почте – и отвечаем за измеримый результат. Если вам хватит готового сервиса, скажем об этом на консультации.' },
       { q: 'Что будет, если ИИ ошибётся?', a: 'Система не угадывает: если данных не хватает или что-то не сходится, она отмечает это и передаёт сотруднику. Ошибки разбираем и добавляем в правила.' },
       { q: 'Клиенты хотят говорить с человеком. Как быть?', a: 'ИИ берёт типовые вопросы, а всё необычное сразу передаёт менеджеру вместе с историей переписки. Клиенту не нужно повторять.' },
-      { q: 'Нужны ли нам свои программисты?', a: 'Нет. Нужен один сотрудник, который отвечает за процесс, — мы его обучим.' },
-      { q: 'Можно ли начать с малого?', a: 'Да. Можно начать с аудита или пилота на одном процессе. Каждый этап — отдельный договор и оплата: после него вы решаете, идти ли дальше.' },
+      { q: 'Нужны ли нам свои программисты?', a: 'Нет. Нужен один сотрудник, который отвечает за процесс, – мы его обучим.' },
+      { q: 'Можно ли начать с малого?', a: 'Да. Можно начать с аудита или пилота на одном процессе. Каждый этап – отдельный договор и оплата: после него вы решаете, идти ли дальше.' },
       { q: 'Какие модели вы используете?', a: 'Подбираем под задачу и требования к данным: от моделей по API до локальных на вашем сервере.' },
       { q: 'Работаете с Россией?', a: 'Да, работаем и с компаниями из России. Условия договора обсуждаем на консультации.' },
+      { q: 'Кому принадлежат код и доступы?', a: 'Вам. Код, доступы и обученный сотрудник остаются у вас, вы не зависите от нас.' },
+      { q: 'Вы остаётесь после запуска?', a: 'Да, если нужно: обучаем команду и берём систему на поддержку по отдельному договору.' },
     ],
   },
   contact: {
     eyebrow: 'Консультация',
-    title: 'Расскажите про один процесс — за 60 минут поймём, стоит ли его автоматизировать.',
+    title: 'Расскажите про один процесс – за 60 минут поймём, стоит ли его автоматизировать.',
     name: 'Имя',
     contact: 'Telegram или телефон',
     process: 'Какой процесс (необязательно)',
@@ -200,7 +202,7 @@ const ru = {
     consent: 'Нажимая кнопку, вы соглашаетесь на обработку персональных данных.',
     ok: 'Спасибо! Заявка у нас, напишем в течение рабочего дня.',
     sending: 'Отправляем…',
-    errors: { rate_limited: 'Слишком много заявок подряд. Попробуйте через несколько минут или напишите нам напрямую.', generic: 'Не получилось отправить заявку. Напишите нам напрямую — ответим так же быстро:' },
+    errors: { rate_limited: 'Слишком много заявок подряд. Попробуйте через несколько минут или напишите нам напрямую.', generic: 'Не получилось отправить заявку. Напишите нам напрямую – ответим так же быстро:' },
     alt: 'Или напишите напрямую',
   },
   assistant: {
@@ -222,7 +224,7 @@ type Dict = typeof ru;
 
 const en: Dict = {
   meta: {
-    title: 'Anadept — automation and AI for business',
+    title: 'Anadept – automation and AI for business',
     description:
       'We deploy AI agents, integrate CRM and ERP, build internal systems and automate routine work.',
   },
@@ -249,7 +251,7 @@ const en: Dict = {
   home: {
     more: 'Learn more',
     services: { eyebrow: 'Services', title: 'How we can help', lead: 'Six areas: from a single automation to an AI assistant inside your systems.', more: 'All services' },
-    cases: { eyebrow: 'Cases', title: 'Processes before and after', lead: 'Real projects with before-and-after numbers. Expand one or read it in full.', more: 'All cases', unit: 'min' },
+    cases: { eyebrow: 'Cases', title: 'Our projects', lead: 'Projects from different areas: sales, staff, bots, documents and production. Open one up or read it in full.', more: 'All cases', unit: 'min' },
     demo: { more: 'How the demo works' },
     steps: { eyebrow: 'How we work', title: 'Four stages of working together', lead: 'Each stage is a separate contract and payment. You can stop after any of them.', more: 'More about stages' },
     why: { eyebrow: 'Why Anadept', title: 'Our approach and principles', more: 'About us' },
@@ -275,14 +277,14 @@ const en: Dict = {
     items: [
       { t: 'Business process automation', d: 'We take routine and manual work off your plate. Processes are automated end to end, so people spend less time on repetitive tasks and the business runs faster and leaner.' },
       { t: 'AI solutions for business', d: 'We bring AI into everyday work: from document processing and data analysis to AI assistants and automating complex tasks.' },
-      { t: 'Systems & services integration', d: 'We connect CRM, ERP, 1C, websites, messengers and other services into one system. Data flows automatically — no manual copying, duplicates or extra steps.' },
+      { t: 'Systems & services integration', d: 'We connect CRM, ERP, 1C, websites, messengers and other services into one system. Data flows automatically – no manual copying, duplicates or extra steps.' },
       { t: 'Chatbots & AI assistants', d: 'We build bots for customers and staff. They answer questions, process requests, help find information and handle everyday tasks.' },
       { t: 'Lead & sales automation', d: 'We help you stop losing customers and requests. We automate capturing, processing and routing leads, managing deals and talking to customers at every stage of the sale.' },
       { t: 'Analytics & reporting', d: 'We pull data from different sources, automate reports and build clear dashboards. Track key metrics and make decisions on up-to-date data.' },
     ],
     work: {
       title: 'How we work',
-      lead: 'Four stages — from the first conversation to a system that works every day.',
+      lead: 'Four stages – from the first conversation to a system that works every day.',
       steps: ['Free audit', 'Problem', 'Building the solution', 'Working system'],
     },
   },
@@ -352,12 +354,12 @@ const en: Dict = {
     extra: [
       { t: 'Support', d: 'We keep the system running and improve it as you grow.' },
       { t: 'Team training', d: 'We teach your staff to use the system and AI in daily work.' },
-      { t: 'Running costs', d: 'We estimate token and hosting costs upfront — no surprises.' },
+      { t: 'Running costs', d: 'We estimate token and hosting costs upfront – no surprises.' },
     ],
   },
   audit: {
     eyebrow: 'Demo',
-    title: 'Three questions — and a report on your process.',
+    title: 'Three questions – and a report on your process.',
     lead: 'Describe in your own words what you want to automate. AI will break down the process and show what an agent takes over and how many hours you win back.',
     q: {
       process: { l: 'Which process', ph: 'E.g. requests come in via Telegram and email, a manager copies them into the CRM by hand…', chips: ['Customer requests', 'Answering questions', 'Documents & invoices', 'Calls', 'Supplier orders', 'Reporting'] },
@@ -369,9 +371,9 @@ const en: Dict = {
     loading: 'Analysing the process…',
     empty: 'Describe the process in at least a few words.',
     errors: { rate_limited: 'Too many requests. Try again in a few minutes.', busy: 'The AI is busy right now. Try again in a minute.', generic: 'Couldn’t get the breakdown. Try again or write to us.' },
-    privacy: 'Don’t include personal data — describe the process in general terms.',
+    privacy: 'Don’t include personal data – describe the process in general terms.',
     protoTitle: 'Express audit report',
-    placeholder: 'Fill in the steps and press “Get the breakdown” — your process report will appear here.',
+    placeholder: 'Fill in the steps and press “Get the breakdown” – your process report will appear here.',
     fields: { bottlenecks: 'Bottlenecks', agent: 'Agent takes', hours: 'Back per month', format: 'Format', assumptions: 'Assumptions' },
     hoursUnit: 'h',
     cta: 'Discuss on a call',
@@ -381,16 +383,16 @@ const en: Dict = {
   trust: {
     eyebrow: 'About',
     title: '95% of AI pilots show no result. We work differently.',
-    lead: 'Anadept is a team of engineers who came to AI from automating real manufacturing and accounting systems. We don’t sell “AI for AI’s sake”: we take a process, measure its cost and own the result.',
+    lead: 'Anadept is a team of engineers who came to AI from automating business processes and accounting systems. We don’t sell “AI for AI’s sake”: we take a process, measure its cost and own the result.',
     items: [
       { t: 'Measure first', d: 'We calculate what the process costs today. No measurable goal, no project.' },
-      { t: 'Pay per stage', d: 'Every stage is a separate contract. Stop after any of them — no long commitments.' },
+      { t: 'Pay per stage', d: 'Every stage is a separate contract. Stop after any of them – no long commitments.' },
       { t: 'Everything stays with you', d: 'Code, access and a trained owner. You don’t depend on us.' },
     ],
     more: 'Data & security',
     moreItems: [
       { t: 'Law No. 99-Z', d: 'No cross-border data transfer.' },
-      { t: 'Local models', d: 'For sensitive data — AI on your own server.' },
+      { t: 'Local models', d: 'For sensitive data – AI on your own server.' },
       { t: 'Legal payment', d: 'Models paid in BYN with proper accounting documents.' },
       { t: 'No vendor lock-in', d: 'The model can be swapped if requirements change.' },
     ],
@@ -399,18 +401,20 @@ const en: Dict = {
     eyebrow: 'FAQ',
     title: 'The short version.',
     items: [
-      { q: 'How is this different from a $100/month SaaS tool?', a: 'A SaaS tool solves a generic task. We connect AI to your systems — CRM, ERP, telephony, email — and own a measurable result. If an off-the-shelf tool is enough, we’ll tell you.' },
+      { q: 'How is this different from a $100/month SaaS tool?', a: 'A SaaS tool solves a generic task. We connect AI to your systems – CRM, ERP, telephony, email – and own a measurable result. If an off-the-shelf tool is enough, we’ll tell you.' },
       { q: 'What if the AI makes a mistake?', a: 'The system doesn’t guess: if data is missing or something doesn’t match, it flags it and hands it to a person. We review errors and add them to the rules.' },
       { q: 'Customers want to talk to a human. What then?', a: 'AI handles typical questions and passes anything unusual straight to a manager, along with the conversation history. The customer doesn’t have to repeat themselves.' },
-      { q: 'Do we need our own developers?', a: 'No. You need one person who owns the process — we’ll train them.' },
-      { q: 'Can we start small?', a: 'Yes. Start with an audit or a pilot on one process. Each stage is a separate contract and payment — afterwards you decide whether to go further.' },
+      { q: 'Do we need our own developers?', a: 'No. You need one person who owns the process – we’ll train them.' },
+      { q: 'Can we start small?', a: 'Yes. Start with an audit or a pilot on one process. Each stage is a separate contract and payment – afterwards you decide whether to go further.' },
       { q: 'Which models do you use?', a: 'Chosen per task and data requirements: from API models to local ones on your server.' },
       { q: 'Do you work outside Belarus?', a: 'Yes, including Russia. Terms are discussed on the consultation call.' },
+      { q: 'Who owns the code and access?', a: 'You do. Code, access and a trained owner stay with you – you don’t depend on us.' },
+      { q: 'Do you stay on after launch?', a: 'Yes, if you need it: we train your team and take the system on for support under a separate contract.' },
     ],
   },
   contact: {
     eyebrow: 'Consultation',
-    title: 'Tell us about one process — in 60 minutes we’ll know if it’s worth automating.',
+    title: 'Tell us about one process – in 60 minutes we’ll know if it’s worth automating.',
     name: 'Name',
     contact: 'Telegram or phone',
     process: 'Which process (optional)',
@@ -418,7 +422,7 @@ const en: Dict = {
     consent: 'By submitting you agree to the processing of personal data.',
     ok: 'Thank you! We’ve got your request and will reply within one business day.',
     sending: 'Sending…',
-    errors: { rate_limited: 'Too many requests in a row. Try again in a few minutes or write to us directly.', generic: 'Couldn’t send your request. Please write to us directly — we’ll reply just as fast:' },
+    errors: { rate_limited: 'Too many requests in a row. Try again in a few minutes or write to us directly.', generic: 'Couldn’t send your request. Please write to us directly – we’ll reply just as fast:' },
     alt: 'Or write directly',
   },
   assistant: {

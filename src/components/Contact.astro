@@ -3,7 +3,7 @@ import type { Dict, Lang } from '../i18n/content';
 import { url } from '../lib/url';
 const { t, lang = 'ru', title } = Astro.props as { t: Dict; lang?: Lang; title?: string };
 const c = t.contact;
-// Заявка уходит в воркер (/api/contact), он пересылает её в Telegram. В astro dev — через локальный wrangler dev на :8787
+// Заявка уходит в воркер (/api/contact), он пересылает её в Telegram. В astro dev – через локальный wrangler dev на :8787
 const api = import.meta.env.PUBLIC_CONTACT_API || (import.meta.env.DEV ? 'http://localhost:8787/api/contact' : url('/api/contact'));
 ---
 <section class="contact" id="contact">
@@ -18,7 +18,7 @@ const api = import.meta.env.PUBLIC_CONTACT_API || (import.meta.env.DEV ? 'http:/
         <label><span>{c.name}</span><input name="name" required maxlength="100" autocomplete="name" /></label>
         <label><span>{c.contact}</span><input name="contact" required minlength="3" maxlength="150" autocomplete="tel" /></label>
         <label class="full"><span>{c.process}</span><textarea name="process" rows="2" maxlength="1500"></textarea></label>
-        {/* Ловушка для ботов: людям не видна, бот заполнит — заявка не уйдёт */}
+        {/* Ловушка для ботов: людям не видна, бот заполнит – заявка не уйдёт */}
         <label class="trap" aria-hidden="true"><span>Website</span><input name="website" tabindex="-1" autocomplete="off" /></label>
         <button class="btn accent full" type="submit" data-magnetic>{c.send}</button>
         <div class="c-err full" role="alert" hidden>

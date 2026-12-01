@@ -3,20 +3,56 @@ import type { Lang } from '../i18n/content';
 import { cases, caseLabels } from '../i18n/cases';
 import CaseCard from './CaseCard.astro';
 const { lang } = Astro.props as { lang: Lang };
+const L = caseLabels[lang];
+const list = cases[lang];
+const topics = (Object.keys(L.topics) as (keyof typeof L.topics)[]).filter((k) => k === 'all' || list.some((c) => c.topic === k));
+const count = (k: string) => (k === 'all' ? list.length : list.filter((c) => c.topic === k).length);
 ---
 <section class="real" id="projects">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2>{caseLabels[lang].realTitle}</h2>
+      <h2>{L.realTitle}</h2>
     </div>
+
+    <div class="filter reveal" role="group" aria-label={L.topicsLabel}>
+      {topics.map((k, i) => (
+        <button type="button" data-topic={k} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {L.topics[k]}<span>{count(k)}</span>
+        </button>
+      ))}
+    </div>
+
     <div class="list">
-      {cases[lang].map((c, i) => <CaseCard c={c} lang={lang} i={i} />)}
+      {list.map((c, i) => <CaseCard c={c} lang={lang} i={i} compact />)}
     </div>
+
+    <p class="more-note reveal">{L.moreNote}</p>
   </div>
 </section>
+
+<script>
+  // Фильтр по теме: показываем только карточки выбранной темы
+  const root = document.querySelector('.real')!;
+  const btns = [...root.querySelectorAll<HTMLButtonElement>('.filter button')];
+  const cards = [...root.querySelectorAll<HTMLElement>('.cc')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const t = b.dataset.topic!;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    cards.forEach((c) => { c.hidden = !(t === 'all' || c.dataset.topic === t); });
+  }));
+</script>
 
 <style>
   .real .sec-head { margin-bottom: 24px; }
   .real h2 { overflow-wrap: break-word; min-width: 0; }
-  .list { display: grid; gap: 20px; }
+  .filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .filter button { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--milk-2); font-size: 15px; font-weight: 500; color: var(--ink-2); cursor: pointer; transition: background .2s, color .2s; }
+  .filter button:hover { background: var(--line); }
+  .filter button[aria-pressed="true"] { background: var(--dark); color: var(--on-dark); }
+  .filter span { font-size: 12px; font-weight: 600; color: var(--accent-text); }
+  .filter button[aria-pressed="true"] span { color: var(--peach); }
+  .list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: stretch; }
+  .list :global(.cc[hidden]) { display: none; }
+  .more-note { margin-top: 28px; font-size: 15px; color: var(--muted); max-width: 640px; }
+  @media (max-width: 860px) { .list { grid-template-columns: 1fr; } }
 </style>

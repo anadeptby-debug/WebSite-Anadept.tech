@@ -8,7 +8,7 @@ const steps = [
   { name: 'sources', ...a.q.sources, rows: 2 },
   { name: 'volume', ...a.q.volume, rows: 2 },
 ];
-// ИИ отвечает на том же домене (/api/audit). В astro dev — через локальный wrangler dev на :8787
+// ИИ отвечает на том же домене (/api/audit). В astro dev – через локальный wrangler dev на :8787
 const api = import.meta.env.PUBLIC_AUDIT_API || (import.meta.env.DEV ? 'http://localhost:8787/api/audit' : url('/api/audit'));
 ---
 <section class="audit" id="demo">
@@ -198,7 +198,7 @@ const api = import.meta.env.PUBLIC_AUDIT_API || (import.meta.env.DEV ? 'http://l
   dd { font-size: 15px; }
   dd.muted { color: var(--muted); font-size: 14px; }
   dd ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; }
-  dd li::before { content: '— '; color: var(--accent-text); }
+  dd li::before { content: '– '; color: var(--accent-text); }
   .disc { font-size: 13px; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2s; } [data-state="done"] .result { animation: none; } }
   @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } .proto { position: relative; top: 0; scroll-margin-top: 90px; } }

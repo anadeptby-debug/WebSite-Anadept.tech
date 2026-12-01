@@ -7,7 +7,7 @@ const { t, lang } = Astro.props as { t: Dict; lang: Lang };
 const a = t.assistant;
 const api = import.meta.env.PUBLIC_CHAT_API || (import.meta.env.DEV ? 'http://localhost:8787/api/chat' : url('/api/chat'));
 const cfg = { api, lang, greeting: a.greeting, thinking: a.thinking, errors: a.errors };
-const icon = url('/brand/mark-white.png'); // белый знак на прозрачном фоне — внутри тёмного круга
+const icon = url('/brand/mark-white.png'); // белый знак на прозрачном фоне – внутри тёмного круга
 ---
 <div class="asst" data-asst={JSON.stringify(cfg)}>
   <button type="button" class="a-launch" aria-label={a.title}>
@@ -55,7 +55,7 @@ const icon = url('/brand/mark-white.png'); // белый знак на проз�
   const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
   let busy = false;
 
-  // Режимы: bar — строка по центру (диалога нет); chat — окно справа; mini — круглая кнопка справа
+  // Режимы: bar – строка по центру (диалога нет); chat – окно справа; mini – круглая кнопка справа
   function mode() {
     const m = !state.msgs.length ? 'bar' : state.open ? 'chat' : 'mini';
     root.dataset.mode = m;
@@ -124,7 +124,7 @@ const icon = url('/brand/mark-white.png'); // белый знак на проз�
       typing.remove();
       bubble('err', C.errors[(e as Error).message] || C.errors.generic);
       if (!input.value) input.value = text;
-      state.msgs.pop(); save(); // неудачный вопрос не уходит в историю — его можно отправить снова
+      state.msgs.pop(); save(); // неудачный вопрос не уходит в историю – его можно отправить снова
     } finally {
       busy = false; sendBtn.disabled = false;
       scroll();
@@ -155,7 +155,7 @@ const icon = url('/brand/mark-white.png'); // белый знак на проз�
   }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  /* Окно (в режиме строки — просто карточка со строкой ввода) */
+  /* Окно (в режиме строки – просто карточка со строкой ввода) */
   .a-win {
     display: flex; flex-direction: column; padding: 5px;
     background: var(--milk); color: var(--ink); border: 1px solid var(--line); border-radius: 22px;
@@ -208,7 +208,7 @@ const icon = url('/brand/mark-white.png'); // белый знак на проз�
   @keyframes dot { 0%, 80%, 100% { opacity: .3; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
   .a-note { padding: 0 6px 6px; font-size: 11px; color: var(--faint); }
 
-  /* Подсказки: в режиме строки — только когда поле в фокусе */
+  /* Подсказки: в режиме строки – только когда поле в фокусе */
   .a-chips { display: none; flex-wrap: wrap; gap: 6px; padding: 4px 4px 8px; }
   [data-mode="bar"] .a-win:focus-within .a-chips { display: flex; }
   .a-chip { padding: 5px 11px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--milk); font-size: 13px; color: var(--ink-2); cursor: pointer; transition: border-color .2s, color .2s; }

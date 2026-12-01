@@ -3,37 +3,50 @@
 import type { Lang } from '../i18n/content';
 import { caseLabels, type CaseStudy } from '../i18n/cases';
 import { lurl } from '../lib/url';
-const { c, lang, i = 0 } = Astro.props as { c: CaseStudy; lang: Lang; i?: number };
+const { c, lang, i = 0, compact = false } = Astro.props as { c: CaseStudy; lang: Lang; i?: number; compact?: boolean };
+const hasMore = Boolean(c.compare);
 const L = caseLabels[lang];
 const href = lurl(lang, `/cases/${c.slug}/`);
 const rid = `case-more-${c.slug}`;
 ---
-<article class="cc reveal" style={`transition-delay:${i * 80}ms`} data-href={href}>
+<article class:list={["cc", "reveal", { compact }]} style={`transition-delay:${(i % 2) * 80}ms`} data-href={href} data-topic={c.topic}>
   <div class="cc-main">
     <div class="cc-txt">
       <h3><a href={href}>{c.card.title}</a></h3>
       <p class="cc-meta">{c.meta.join(', ')}</p>
       <p class="cc-lead">{c.card.text}</p>
     </div>
-    <ul class="cc-figs">
-      {c.card.figures.map((f) => <li><b>{f.v}</b><span>{f.l}</span></li>)}
-    </ul>
-  </div>
-
-  <div class="cc-more" id={rid}>
-    <div class="cc-more-in">
-      <ul class="mini">
-        {c.compare.rows.slice(0, 4).map(([k, a, b]) => (
-          <li><span class="k">{k}</span><span class="a">{a}</span><span class="b">{b}</span></li>
-        ))}
+    {c.card.figures.length > 0 ? (
+      <ul class="cc-figs">
+        {c.card.figures.map((f) => <li><b>{f.v}</b><span>{f.l}</span></li>)}
       </ul>
-    </div>
+    ) : (
+      c.card.points && c.card.points.length > 0 && (
+        <ul class="cc-points">
+          {c.card.points.map((pt) => <li>{pt}</li>)}
+        </ul>
+      )
+    )}
   </div>
 
-  <div class="cc-foot">
-    <button type="button" class="cc-toggle" aria-expanded="false" aria-controls={rid} data-open={L.collapse} data-closed={L.expand}>
-      <span class="lbl">{L.expand}</span><i aria-hidden="true"></i>
-    </button>
+  {c.compare && (
+    <div class="cc-more" id={rid}>
+      <div class="cc-more-in">
+        <ul class="mini">
+          {c.compare.rows.slice(0, 4).map(([k, a, b]) => (
+            <li><span class="k">{k}</span><span class="a">{a}</span><span class="b">{b}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )}
+
+  <div class:list={["cc-foot", { solo: !hasMore }]}>
+    {hasMore && (
+      <button type="button" class="cc-toggle" aria-expanded="false" aria-controls={rid} data-open={L.collapse} data-closed={L.expand}>
+        <span class="lbl">{L.expand}</span><i aria-hidden="true"></i>
+      </button>
+    )}
     <a class="btn dark" href={href}>{L.read}</a>
   </div>
 </article>
@@ -42,7 +55,7 @@ const rid = `case-more-${c.slug}`;
   // Клик по карточке (кроме кнопок и ссылок) открывает подробную страницу кейса
   document.querySelectorAll<HTMLElement>('.cc[data-href]').forEach((card) => card.addEventListener('click', (e) => {
     if ((e.target as HTMLElement).closest('a, button')) return;
-    if (getSelection()?.toString()) return; // выделяли текст — не переходим
+    if (getSelection()?.toString()) return; // выделяли текст – не переходим
     location.href = card.dataset.href!;
   }));
   document.querySelectorAll<HTMLButtonElement>('.cc-toggle').forEach((b) => b.addEventListener('click', () => {
@@ -63,6 +76,11 @@ const rid = `case-more-${c.slug}`;
   .cc h3 a:hover { color: var(--accent-text); }
   .cc-meta { font-size: 14px; color: var(--muted); }
   .cc-lead { color: var(--ink-2); line-height: 1.6; max-width: 560px; }
+
+  /* Ключевые факты вместо цифр: для кейсов без измеренных чисел */
+  .cc-points { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-2); }
+  .cc-points li { position: relative; padding: 14px 0 14px 28px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .cc-points li::before { content: ''; position: absolute; left: 4px; top: 21px; width: 12px; height: 7px; border: solid var(--accent-text); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
 
   .cc-figs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto 1fr; column-gap: 16px; border-top: 1px solid var(--line-2); }
   .cc-figs li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line); }
@@ -87,6 +105,19 @@ const rid = `case-more-${c.slug}`;
   .cc-toggle i::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .3s; }
   .open .cc-toggle i { background: var(--ink); color: var(--milk); }
   .open .cc-toggle i::after { transform: translate(-50%, -50%) rotate(0); }
+
+  .cc-foot.solo { justify-content: flex-end; }
+
+  /* Компактная карточка для сетки: на главной и на странице «Кейсы» */
+  .cc.compact { display: flex; flex-direction: column; padding: clamp(22px, 2.4vw, 30px); border-radius: var(--radius); }
+  .cc.compact .cc-main { grid-template-columns: 1fr; gap: 18px; }
+  .cc.compact h3 { font-size: clamp(22px, 2.1vw, 27px); }
+  .cc.compact .cc-lead { font-size: 15.5px; }
+  .cc.compact .cc-foot { margin-top: auto; padding-top: 24px; }
+  .cc.compact .mini { margin-top: 20px; }
+  .cc.compact .mini li { grid-template-columns: 1fr; gap: 2px; }
+  .cc.compact .cc-foot.solo { justify-content: flex-start; }
+  .cc.compact .cc-figs b { font-size: clamp(22px, 2vw, 28px); }
 
   @media (prefers-reduced-motion: reduce) { .cc-more, .cc-toggle i::after { transition: none; } }
   @media (max-width: 860px) { .cc-main { grid-template-columns: 1fr; } }

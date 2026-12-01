@@ -6,16 +6,18 @@ import HomeHead from './HomeHead.astro';
 import CaseCard from './CaseCard.astro';
 const { t, lang } = Astro.props as { t: Dict; lang: Lang };
 const h = t.home.cases;
+const shown = cases[lang].filter((c) => c.home); // на экране главной – шесть кейсов
 ---
 <section class="h-cases" id="cases">
   <div class="wrap">
     <HomeHead eyebrow={h.eyebrow} title={h.title} lead={h.lead} href={lurl(lang, '/cases/')} more={h.more} />
     <div class="list">
-      {cases[lang].map((c, i) => <CaseCard c={c} lang={lang} i={i} />)}
+      {shown.map((c, i) => <CaseCard c={c} lang={lang} i={i} compact />)}
     </div>
   </div>
 </section>
 
 <style>
-  .list { display: grid; gap: 20px; }
+  .list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; align-items: stretch; }
+  @media (max-width: 860px) { .list { grid-template-columns: 1fr; } }
 </style>

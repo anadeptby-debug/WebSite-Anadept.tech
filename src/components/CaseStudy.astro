@@ -10,6 +10,7 @@ const next = list[(list.findIndex((x) => x.slug === c.slug) + 1) % list.length];
 const pct = (v: number, total: number) => Math.round((v / total) * 100);
 ---
 <article class="cs">
+  {c.figures.length > 0 && (
   <section class="figs">
     <div class="wrap">
       <ul class="fig-row reveal">
@@ -17,7 +18,9 @@ const pct = (v: number, total: number) => Math.round((v / total) * 100);
       </ul>
     </div>
   </section>
+  )}
 
+  {c.task && (
   <section class="block">
     <div class="wrap split">
       <h2 class="reveal">{c.task.title}</h2>
@@ -29,6 +32,7 @@ const pct = (v: number, total: number) => Math.round((v / total) * 100);
       </div>
     </div>
   </section>
+  )}
 
   {c.analysis && (
     <section class="block">
@@ -95,6 +99,7 @@ const pct = (v: number, total: number) => Math.round((v / total) * 100);
     </section>
   )}
 
+  {c.flow && (
   <section class="block">
     <div class="wrap">
       <div class="flow reveal">
@@ -108,6 +113,7 @@ const pct = (v: number, total: number) => Math.round((v / total) * 100);
       </div>
     </div>
   </section>
+  )}
 
   {!!c.gallery?.length && (
     <section class="block">
@@ -136,6 +142,7 @@ const pct = (v: number, total: number) => Math.round((v / total) * 100);
     </section>
   )}
 
+  {c.compare && (
   <section class="block">
     <div class="wrap">
       <h2 class="reveal">{c.compare.title}</h2>
@@ -151,7 +158,9 @@ const pct = (v: number, total: number) => Math.round((v / total) * 100);
       </div>
     </div>
   </section>
+  )}
 
+  {c.results && (
   <section class="block">
     <div class="wrap split">
       <h2 class="reveal">{c.results.title}</h2>
@@ -159,17 +168,21 @@ const pct = (v: number, total: number) => Math.round((v / total) * 100);
         <ul class="results">
           {c.results.items.map((it) => <li><b>{it.b}</b> {it.t}</li>)}
         </ul>
-        <p class="note">{L.note}</p>
+        {c.anonymised && <p class="note">{L.note}</p>}
       </div>
     </div>
   </section>
+  )}
 
+  {(c.fit || c.tech) && (
   <section class="block">
-    <div class:list={["wrap fit-grid", { solo: !c.tech }]}>
-      <div class="fit reveal">
-        <h3>{c.fit.title}</h3>
-        <p>{c.fit.text}</p>
-      </div>
+    <div class:list={["wrap fit-grid", { solo: !c.tech || !c.fit }]}>
+      {c.fit && (
+        <div class="fit reveal">
+          <h3>{c.fit.title}</h3>
+          <p>{c.fit.text}</p>
+        </div>
+      )}
       {c.tech && (
         <div class="tech reveal">
           <h3>{c.tech.title}</h3>
@@ -178,6 +191,7 @@ const pct = (v: number, total: number) => Math.round((v / total) * 100);
       )}
     </div>
   </section>
+  )}
 
   <section class="block">
     <div class="wrap">
@@ -231,6 +245,7 @@ const pct = (v: number, total: number) => Math.round((v / total) * 100);
   /* Что сделали */
   .done { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .done:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+  .done li:nth-child(5):last-child { grid-column: 1 / -1; } /* пять шагов: последний на всю ширину */
   .done li { display: grid; align-content: start; gap: 12px; padding: 30px 30px 32px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
   .done .n { font-size: 13px; font-weight: 600; color: var(--accent-text); }
   .done h3 { font-size: clamp(20px, 1.8vw, 24px); }
@@ -257,7 +272,7 @@ const pct = (v: number, total: number) => Math.round((v / total) * 100);
   .ex-parts b { min-width: 64px; text-align: right; font-family: var(--font-head); font-weight: 500; font-size: 18px; }
   .ex-res { margin-top: 16px; font-weight: 600; color: var(--accent-text); }
 
-  /* Как работает — тёмный блок */
+  /* Как работает – тёмный блок */
   .flow { position: relative; overflow: hidden; padding: clamp(28px, 4vw, 56px); border-radius: 32px; background: var(--dark); color: var(--on-dark); }
   .flow::before { content: ''; position: absolute; right: -140px; top: -160px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--orange) 26%, transparent), transparent 70%); pointer-events: none; }
   .flow ol { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 0; max-width: 820px; }

@@ -1,0 +1,197 @@
+---
+// «О нас»: откуда мы → история (если заполнена) → как работаем → в чём сильны → команда (если заполнена)
+// → что сделали → данные и безопасность → консультация. Под страницей – полный FAQ (подключается в [...slug].astro).
+import type { Dict, Lang } from '../i18n/content';
+import { about } from '../i18n/about';
+import { cases, caseLabels } from '../i18n/cases';
+import { url, lurl } from '../lib/url';
+const { t, lang } = Astro.props as { t: Dict; lang: Lang };
+const a = about[lang];
+const shown = cases[lang].filter((c) => c.home).slice(0, 4);
+const hasStory = Boolean(a.story.founded) || a.story.milestones.length > 0;
+const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+---
+<article class="ab">
+  <section class="block">
+    <div class="wrap split">
+      <h2 class="reveal">{a.origin.title}</h2>
+      <div class="origin reveal">
+        {a.origin.text.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="duo-head reveal">
+        <div>
+          <h2>{a.duo.title}</h2>
+          <p class="lead">{a.duo.lead}</p>
+        </div>
+        <p class="stat"><b>{a.duo.stat.v}</b><span>{a.duo.stat.l}</span></p>
+      </div>
+      <ul class="duo">
+        {a.duo.people.map((m, i) => (
+          <li class="reveal" style={`transition-delay:${i * 80}ms`}>
+            {m.photo
+              ? <img src={url(m.photo)} alt={m.name} width="480" height="600" loading="lazy" />
+              : <span class="slot" role="img" aria-label={a.duo.photoSlot}><i aria-hidden="true"></i>{a.duo.photoSlot}</span>}
+            <div class="who">
+              {m.name && <h3>{m.name}</h3>}
+              <span class="role">{m.role}</span>
+              {m.bio && <p>{m.bio}</p>}
+              {m.links && m.links.length > 0 && (
+                <span class="links">{m.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</span>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {hasStory && (
+    <section class="block">
+      <div class="wrap split">
+        <h2 class="reveal">{a.story.title}</h2>
+        <ol class="story reveal">
+          {a.story.founded && <li><b>{a.story.founded}</b><span>{lang === 'en' ? 'Anadept is founded' : 'Основание Anadept'}</span></li>}
+          {a.story.milestones.map((m) => <li><b>{m.year}</b><span>{m.t}</span></li>)}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="reveal">{a.principlesTitle}</h2>
+      <ol class="prin">
+        {a.principles.map((p, i) => (
+          <li class="reveal" style={`transition-delay:${(i % 3) * 60}ms`}>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="reveal">{a.casesTitle}</h2>
+      <div class="cases">
+        {shown.map((c) => (
+          <a class="case reveal" href={lurl(lang, `/cases/${c.slug}/`)}>
+            <span class="c-tag">{c.tag.split(' · ').join(', ')}</span>
+            <b>{c.card.title}</b>
+            <span class="c-txt">{c.card.text}</span>
+            {c.card.figures.length > 0
+              ? <span class="c-figs">{c.card.figures.slice(0, 2).map((f) => <span><em>{f.v}</em> {f.l}</span>)}</span>
+              : c.card.points && <span class="c-figs">{c.card.points.slice(0, 2).map((pt) => <span>{pt}</span>)}</span>}
+            <span class="c-more">{a.casesMore}</span>
+          </a>
+        ))}
+      </div>
+      <p class="all-cases reveal"><a href={lurl(lang, '/cases/')}>{caseLabels[lang].allCases}</a></p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap split">
+      <h2 class="reveal">{a.securityTitle}</h2>
+      <ul class="sec reveal">
+        {t.trust.moreItems.map((m) => <li><b>{m.t}</b><span>{m.d}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="cta reveal">
+        <h2>{a.cta.title}</h2>
+        <div class="cta-btns">
+          <a class="btn" href={lurl(lang, '/contact/')}>{a.cta.btn}</a>
+          <a class="cta-alt" href="https://t.me/anadept" target="_blank" rel="noopener">{a.cta.alt}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>
+
+<style>
+  .ab h2 { font-size: clamp(28px, 3.2vw, 42px); }
+  .block { padding: clamp(36px, 4.5vw, 64px) 0; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+
+  .origin { display: grid; gap: 18px; }
+  .origin p { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; color: var(--ink-2); }
+  .origin p:first-child { font-family: var(--font-head); font-size: clamp(21px, 2vw, 26px); font-weight: 500; letter-spacing: -.02em; line-height: 1.35; color: var(--ink); }
+
+  .story { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+  .story li { display: grid; grid-template-columns: 96px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .story b { font-family: var(--font-head); font-size: 22px; font-weight: 500; color: var(--accent); }
+  .story span { line-height: 1.55; color: var(--ink-2); padding-top: 3px; }
+
+  .prin { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+  .prin li { display: grid; align-content: start; gap: 10px; padding: 24px 0 28px; border-top: 1px solid var(--line-2); }
+  .prin .n { font-size: 13px; font-weight: 600; color: var(--accent-text); }
+  .prin h3 { font-size: clamp(20px, 1.8vw, 23px); }
+  .prin p { color: var(--muted); font-size: 15.5px; line-height: 1.6; }
+
+
+  /* Двое специалистов */
+  .duo-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px 56px; flex-wrap: wrap; margin-bottom: clamp(28px, 3.5vw, 44px); }
+  .duo-head > div { max-width: 640px; display: grid; gap: 16px; }
+  .duo-head .lead { max-width: 560px; }
+  .stat { display: grid; gap: 4px; max-width: 260px; padding-left: 24px; border-left: 2px solid var(--accent); }
+  .stat b { font-family: var(--font-head); font-size: clamp(54px, 7vw, 84px); font-weight: 500; letter-spacing: -.045em; line-height: 1; color: var(--accent); }
+  .stat span { font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .duo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .duo li { display: grid; grid-template-rows: auto 1fr; border-radius: var(--radius-l); background: var(--paper); border: 1px solid var(--line); overflow: hidden; }
+  .duo img, .slot { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: var(--milk-2); }
+  .slot { display: grid; place-items: center; align-content: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .slot i { width: 64px; height: 64px; border-radius: 50%; background: var(--line-2); position: relative; }
+  .slot i::before { content: ''; position: absolute; left: 50%; top: 14px; width: 22px; height: 22px; border-radius: 50%; background: var(--milk); transform: translateX(-50%); }
+  .slot i::after { content: ''; position: absolute; left: 50%; bottom: -2px; width: 40px; height: 22px; border-radius: 20px 20px 0 0; background: var(--milk); transform: translateX(-50%); }
+  .who { display: grid; align-content: start; gap: 6px; padding: 26px 28px 30px; }
+  .who h3 { font-size: clamp(22px, 2.2vw, 28px); }
+  .role { font-size: 14px; font-weight: 600; color: var(--accent-text); }
+  .who p { margin-top: 8px; color: var(--ink-2); font-size: 16px; line-height: 1.6; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 14px; }
+  .links a { text-decoration: underline; text-underline-offset: 3px; }
+
+  .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 32px; }
+  .case { display: grid; gap: 10px; padding: 28px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); transition: transform .4s var(--ease), box-shadow .4s; }
+  .case:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .c-tag { font-size: 13px; font-weight: 600; color: var(--accent-text); }
+  .case b { font-family: var(--font-head); font-size: 23px; font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+  .c-txt { color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .c-figs { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+  .c-figs em { font-style: normal; font-weight: 600; color: var(--accent-text); }
+  .c-more { font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+  .all-cases { margin-top: 20px; font-size: 16px; font-weight: 500; }
+  .all-cases a { text-decoration: underline; text-underline-offset: 3px; }
+  .sec { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .sec li { display: grid; gap: 4px; padding: 18px 0; border-top: 1px solid var(--line-2); }
+  .sec b { font-weight: 600; }
+  .sec span { color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+  .cta { display: flex; justify-content: space-between; align-items: center; gap: 24px 48px; flex-wrap: wrap; padding: clamp(28px, 4vw, 52px); border-radius: 32px; background: var(--accent-soft); }
+  .cta h2 { max-width: 660px; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.25; }
+  .cta-btns { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .cta-alt { font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) { .case { transition: none; } .case:hover { transform: none; } }
+  @media (max-width: 900px) {
+    .split { grid-template-columns: 1fr; }
+    .prin { grid-template-columns: 1fr 1fr; }
+    .duo { grid-template-columns: 1fr 1fr; gap: 14px; }
+  }
+  @media (max-width: 600px) {
+    .prin, .sec, .duo { grid-template-columns: 1fr; }
+    .stat { padding-left: 18px; }
+    .story li { grid-template-columns: 72px 1fr; }
+  }
+</style>

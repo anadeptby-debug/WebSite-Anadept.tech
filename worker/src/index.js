@@ -1,6 +1,6 @@
 // Cloudflare Worker: отдаёт статический сайт (dist), отвечает конструктору на /api/audit,
 // помощнику на /api/chat и принимает заявки на /api/contact (уходят в Telegram).
-// ИИ: сначала Gemini (если задан секрет GEMINI_API_KEY), при ошибке или без ключа — Cloudflare Workers AI
+// ИИ: сначала Gemini (если задан секрет GEMINI_API_KEY), при ошибке или без ключа – Cloudflare Workers AI
 // (привязка AI в wrangler.jsonc, ключ не нужен). Ключи живут только здесь, в браузер не попадают.
 import { SYSTEM_PROMPT, RESPONSE_SCHEMA, JSON_SCHEMA, userMessage } from './prompt.js';
 import { handleChat, chatMock } from './chat.js';
@@ -37,7 +37,7 @@ export default {
       if (!valid) return json({ error: 'empty' }, 400, cors);
       const text = leadMessage(lead);
       if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
-        // Локально без секретов заявка печатается в консоль wrangler; на боевом домене — честная ошибка
+        // Локально без секретов заявка печатается в консоль wrangler; на боевом домене – честная ошибка
         if (isLocal) { console.log(`[contact:mock]\n${text}`); return json({ ok: true, via: 'mock' }, 200, cors); }
         console.error('[contact] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID не заданы');
         return json({ error: 'not_configured' }, 503, cors);
@@ -69,7 +69,7 @@ export default {
     };
     if (input.process.length < 3) return json({ error: 'empty' }, 400, cors);
 
-    // Цепочка: Gemini → Workers AI. Первый, кто ответил, — тот и отвечает посетителю.
+    // Цепочка: Gemini → Workers AI. Первый, кто ответил, – тот и отвечает посетителю.
     const providers = [];
     if (env.GEMINI_API_KEY) providers.push(['gemini', askGemini]);
     if (env.AI) providers.push(['workers-ai', askWorkersAI]);
@@ -84,7 +84,7 @@ export default {
       }
     }
 
-    // Локальная разработка без ключа и без входа в Cloudflare — заглушка, чтобы проверять интерфейс.
+    // Локальная разработка без ключа и без входа в Cloudflare – заглушка, чтобы проверять интерфейс.
     // На боевом домене заглушку не показываем: посетитель увидит честную ошибку.
     if (isLocal) return json({ ...mock(input), via: 'mock' }, 200, cors);
     return json({ error: lastErr?.status === 429 ? 'busy' : 'ai_failed' }, 502, cors);
@@ -110,7 +110,7 @@ async function askGemini(input, env) {
     signal: AbortSignal.timeout(20000),
   });
   if (!res.ok) {
-    // 400 «User location is not supported» — Google не обслуживает регион, где запущен воркер
+    // 400 «User location is not supported» – Google не обслуживает регион, где запущен воркер
     const err = new Error(`Gemini ${res.status}: ${(await res.text()).slice(0, 300)}`);
     err.status = res.status;
     throw err;
@@ -143,16 +143,18 @@ const num = (v, min, max) => Math.min(max, Math.max(min, Number(v) || 0));
 
 // Приводим ответ любой модели к одному виду и обрезаем лишнее.
 // Часы считаем сами: модели плохо умножают, а цифра должна быть честной.
+const dash = (v) => String(v).replace(/\u2014/g, '\u2013'); // длинное тире – признак ИИ, заменяем на короткое
+
 function normalize(r) {
   const perDay = num(r.per_day, 0, 5000);
   const minutes = num(r.minutes, 0, 480);
   const share = num(r.share, 0, 0.9);
   const res = {
     hours: r.off_topic ? 0 : Math.round((perDay * minutes * share * WORKDAYS) / 60),
-    bottlenecks: (Array.isArray(r.bottlenecks) ? r.bottlenecks : []).slice(0, 4).map((b) => String(b).slice(0, 120)),
-    agent: String(r.agent || '').slice(0, 400),
-    format: String(r.format || '').slice(0, 300),
-    assumptions: String(r.assumptions || '').slice(0, 300),
+    bottlenecks: (Array.isArray(r.bottlenecks) ? r.bottlenecks : []).slice(0, 4).map((b) => dash(b).slice(0, 120)),
+    agent: dash(r.agent || '').slice(0, 400),
+    format: dash(r.format || '').slice(0, 300),
+    assumptions: dash(r.assumptions || '').slice(0, 300),
     off_topic: Boolean(r.off_topic),
   };
   if (!res.off_topic && (!res.agent || !res.bottlenecks.length)) throw new Error('AI: incomplete answer');

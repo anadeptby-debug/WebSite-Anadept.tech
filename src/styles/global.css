@@ -40,7 +40,7 @@
   --field-edge-dark: #6b7386; /* рамка поля на тёмном: 3:1 */
   --danger: #b3261e;
   --focus-ring: var(--ink); /* на тёмных блоках переопределяется на персиковый */
-  --cursor-ink: #ffffff;    /* курсор рисуется в режиме difference — нужен чистый белый */
+  --cursor-ink: #ffffff;    /* курсор рисуется в режиме difference – нужен чистый белый */
   --cursor-ink-inv: #0a0d14;
 
   --radius-s: 14px;
@@ -152,7 +152,7 @@ p { margin: 0; }
 /* Прячем только когда JS точно работает (класс .js ставится в <head>) */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .js .reveal.in { opacity: 1; transform: none; }
-/* Шаги на тёмной карточке (WorkSteps) появляются по очереди — тоже только при JS */
+/* Шаги на тёмной карточке (WorkSteps) появляются по очереди – тоже только при JS */
 .js .path li { opacity: 0; transform: translateX(16px); }
 .js .path.in li { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {

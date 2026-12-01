@@ -7,8 +7,9 @@ import { lurl } from '../lib/url';
 const { t, lang, i } = Astro.props as { t: Dict; lang: Lang; i: number };
 const s = services[lang][i];
 const L = serviceLabels[lang];
+const caseTitle = (slug: string) => cases[lang].find((c) => c.slug === slug)?.card.title;
 const related = s.cases.map((slug) => cases[lang].find((c) => c.slug === slug)!).filter(Boolean);
-// Варианты с полем group показываем по разделам (порядок — как в данных)
+// Варианты с полем group показываем по разделам (порядок – как в данных)
 const groups = s.variants.some((v) => v.group)
   ? s.variants.reduce<{ name: string; items: typeof s.variants }[]>((acc, v) => {
       const name = v.group || '';
@@ -29,11 +30,32 @@ const others = services[lang].map((x, k) => ({ ...x, name: t.services.items[k].t
     </div>
   </section>
 
+  {related.length > 0 && (
+    <section class="block">
+      <div class="wrap">
+        <h2 class="reveal">{L.casesTitle}</h2>
+        <div class="rel">
+          {related.map((c) => (
+            <a class="rel-card reveal" href={lurl(lang, `/cases/${c.slug}/`)}>
+              <span class="rel-tag">{c.tag.split(' · ').join(', ')}</span>
+              <b>{c.card.title}</b>
+              <span class="rel-txt">{c.card.text}</span>
+              {c.card.figures.length > 0
+                ? <span class="rel-figs">{c.card.figures.slice(0, 2).map((f) => <span><em>{f.v}</em> {f.l}</span>)}</span>
+                : c.card.points && <ul class="rel-points">{c.card.points.slice(0, 2).map((pt) => <li>{pt}</li>)}</ul>}
+              <span class="rel-more">{L.more}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="block">
     <div class="wrap">
       <h2 class="reveal">{L.variantsTitle}</h2>
       {groups ? (
-        /* Много вариантов — показываем по отделам, с навигацией по разделам */
+        /* Много вариантов – показываем по отделам, с навигацией по разделам */
         <>
           <nav class="g-nav reveal">{groups.map((g, gi) => <a href={`#g${gi}`}>{g.name}<span>{g.items.length}</span></a>)}</nav>
           {groups.map((g, gi) => (
@@ -44,7 +66,7 @@ const others = services[lang].map((x, k) => ({ ...x, name: t.services.items[k].t
                   <li class="reveal" style={`transition-delay:${(k % 3) * 60}ms`}>
                     <h4>{v.t}</h4>
                     <p>{v.d}</p>
-                    <div class="get"><span>{L.getLabel}</span>{v.get}</div>
+                    <div class="get"><span>{L.getLabel}</span>{v.get}{v.case && caseTitle(v.case) && <a class="v-case" href={lurl(lang, `/cases/${v.case}/`)}>{L.caseLink}: {caseTitle(v.case)}</a>}</div>
                   </li>
                 ))}
               </ol>
@@ -58,7 +80,7 @@ const others = services[lang].map((x, k) => ({ ...x, name: t.services.items[k].t
               <span class="n">{String(k + 1).padStart(2, '0')}</span>
               <h3>{v.t}</h3>
               <p>{v.d}</p>
-              <div class="get"><span>{L.getLabel}</span>{v.get}</div>
+              <div class="get"><span>{L.getLabel}</span>{v.get}{v.case && caseTitle(v.case) && <a class="v-case" href={lurl(lang, `/cases/${v.case}/`)}>{L.caseLink}: {caseTitle(v.case)}</a>}</div>
             </li>
           ))}
         </ol>
@@ -66,24 +88,6 @@ const others = services[lang].map((x, k) => ({ ...x, name: t.services.items[k].t
     </div>
   </section>
 
-  {related.length > 0 && (
-    <section class="block">
-      <div class="wrap">
-        <h2 class="reveal">{L.casesTitle}</h2>
-        <div class="rel">
-          {related.map((c) => (
-            <a class="rel-card reveal" href={lurl(lang, `/cases/${c.slug}/`)}>
-              <span class="rel-tag">{c.tag.split(' · ').join(', ')}</span>
-              <b>{c.card.title}</b>
-              <span class="rel-txt">{c.card.text}</span>
-              <span class="rel-figs">{c.card.figures.slice(0, 2).map((f) => <span><em>{f.v}</em> {f.l}</span>)}</span>
-              <span class="rel-more">{L.more}</span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
 
   <section class="block">
     <div class="wrap">
@@ -142,7 +146,7 @@ const others = services[lang].map((x, k) => ({ ...x, name: t.services.items[k].t
 
   .vars { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .vars li { display: grid; align-content: start; grid-template-rows: auto auto 1fr auto; gap: 12px; padding: 30px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); }
-  .vars li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* нечётный последний — на всю ширину */
+  .vars li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* нечётный последний – на всю ширину */
   .vars .n { font-size: 13px; font-weight: 600; color: var(--accent-text); }
   .vars h3 { font-size: clamp(20px, 1.9vw, 25px); }
   .vars p { color: var(--muted); font-size: 15.5px; line-height: 1.6; }
@@ -162,6 +166,8 @@ const others = services[lang].map((x, k) => ({ ...x, name: t.services.items[k].t
   .vars.compact h4 { margin: 0; font-family: var(--font-head); font-size: 19px; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; }
   .vars.compact p { font-size: 15px; }
   .get { display: grid; gap: 4px; margin-top: 6px; padding-top: 14px; border-top: 1px dashed var(--line-2); font-size: 15px; font-weight: 500; }
+  .v-case { margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .v-case:hover { color: var(--ink); }
   .get span { font-size: 13px; font-weight: 600; color: var(--accent-text); }
 
   .rel { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 32px; }
@@ -172,6 +178,9 @@ const others = services[lang].map((x, k) => ({ ...x, name: t.services.items[k].t
   .rel-txt { color: var(--muted); font-size: 15px; line-height: 1.55; }
   .rel-figs { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
   .rel-figs em { font-style: normal; font-weight: 600; color: var(--accent-text); }
+  .rel-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; color: var(--ink-2); }
+  .rel-points li { padding-left: 16px; position: relative; }
+  .rel-points li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-text); }
   .rel-more { display: inline-flex; gap: 8px; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
   .rel-card:hover .rel-more { text-decoration-color: currentColor; }
 
@@ -209,7 +218,7 @@ const others = services[lang].map((x, k) => ({ ...x, name: t.services.items[k].t
   @media (prefers-reduced-motion: reduce) { .rel-card { transition: none; } .rel-card:hover { transform: none; } }
   @media (max-width: 1000px) {
     .vars.compact { grid-template-columns: repeat(2, 1fr); }
-    .vars.compact li:nth-child(3):last-child, .vars.compact li:nth-child(5):last-child { grid-column: 1 / -1; } /* нечётный последний — на всю ширину */
+    .vars.compact li:nth-child(3):last-child, .vars.compact li:nth-child(5):last-child { grid-column: 1 / -1; } /* нечётный последний – на всю ширину */
   }
   @media (max-width: 900px) {
     .split { grid-template-columns: 1fr; }

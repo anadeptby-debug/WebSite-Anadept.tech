@@ -47,7 +47,7 @@ const section = page.split('/')[0]; // /cases/<slug>/ подсвечивает �
 </script>
 
 <style>
-  /* Тёмная шапка как в макете: поверх hero прозрачная, при прокрутке — плотная */
+  /* Тёмная шапка как в макете: поверх hero прозрачная, при прокрутке – плотная */
   .hdr { position: fixed; top: 0; left: 0; right: 0; z-index: 40; color: var(--on-dark); transition: background .3s, box-shadow .3s; }
   .hdr.scrolled, .hdr.open { background: color-mix(in oklab, var(--dark) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--on-dark-line); }
   .hdr-in { display: flex; align-items: center; gap: 28px; height: 96px; }

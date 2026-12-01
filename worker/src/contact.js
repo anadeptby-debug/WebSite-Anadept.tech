@@ -1,7 +1,7 @@
 // Заявка с сайта (/api/contact): проверяем поля и отправляем сообщение в Telegram.
 // Секреты в Cloudflare: TELEGRAM_BOT_TOKEN (токен бота от @BotFather) и TELEGRAM_CHAT_ID
 // (куда слать: личный чат, группа или канал, где бот добавлен). В браузер они не попадают.
-// Необязательно: TELEGRAM_THREAD_ID — номер темы в группе с темами (иначе заявки идут в «General»).
+// Необязательно: TELEGRAM_THREAD_ID – номер темы в группе с темами (иначе заявки идут в «General»).
 
 const LIMITS = { name: 100, contact: 150, process: 1500, page: 200 };
 
@@ -16,7 +16,7 @@ export function parseContact(body) {
     process: cleanText(body?.process, LIMITS.process),
     page: clean(body?.page, LIMITS.page),
   };
-  // Скрытое поле-ловушка: человек его не видит и не заполняет, боты — заполняют
+  // Скрытое поле-ловушка: человек его не видит и не заполняет, боты – заполняют
   const bot = clean(body?.website, 200).length > 0;
   const valid = lead.name.length >= 1 && lead.contact.length >= 3;
   return { lead, bot, valid };
@@ -31,7 +31,7 @@ export function leadMessage(lead, when = new Date()) {
     `Контакт: ${lead.contact}`,
     lead.process ? `Процесс: ${lead.process}` : 'Процесс: не указан',
     '',
-    `Страница: ${lead.page || '—'} (${lead.lang.toUpperCase()})`,
+    `Страница: ${lead.page || '–'} (${lead.lang.toUpperCase()})`,
     `Время: ${time} (Минск)`,
   ].join('\n');
 }
